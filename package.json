@@ -1,0 +1,17 @@
+{
+  "name": "@instago/utest",
+  "version": "1.0.0",
+  "description": "Module utest",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "utest"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}
