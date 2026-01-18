@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>utest Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/utest - V8 module</h1>
+      <p class="intro">Make quick, readable checks in your flows without pulling in heavy tooling. This module gives you a tiny test harness with clear pass/fail output so you can validate logic where it runs.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/utest - V8 module</h1>
+<p>Make quick, readable checks in your flows without pulling in heavy tooling. This module gives you a tiny test harness with clear pass/fail output so you can validate logic where it runs.</p>
+<p>It is designed to be simple to drop into scripts that already use the V8 runtime. Learn more about the platform at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<p>Exports:</p>
+<ul>
+<li><code>test(name, fn)</code></li>
+<li><code>expect(value)</code> -&gt; matchers</li>
+<li><code>assert(condition, message?)</code></li>
+<li><code>run(options?)</code> -&gt; <code>{ ok, data }</code></li>
+<li><code>reset()</code></li>
+</ul>
+<p>Usage:</p>
+<ul>
+<li><code>test(name, fn)</code> registers a test; <code>fn</code> can be sync or async.</li>
+<li><code>expect(value)</code> returns matchers: <code>toBe</code>, <code>toEqual</code>, <code>toBeTruthy</code>, <code>toBeFalsy</code>, <code>toContain</code>, <code>toMatch</code>.</li>
+<li><code>assert(condition, message?)</code> throws if <code>condition</code> is falsy.</li>
+<li><code>run(options?)</code> executes registered tests and returns <code>{ ok, data }</code> where <code>data</code> is <code>{ total, passed, failed, ms }</code>.</li>
+<li><code>reset()</code> clears registered tests and results.</li>
+</ul>
+<p>Configuration:</p>
+<ul>
+<li><code>utest.quiet</code> (optional, env): when <code>true</code>, <code>1</code>, or <code>true</code> string, suppress per-test logging.</li>
+<li><code>run</code> options: <code>quiet</code>/<code>silent</code> and <code>stopOnFail</code>/<code>bail</code> (all optional).</li>
+</ul>
+<p>Examples:</p>
+<pre class="code"><code>
+const t = require(&#x27;utest@latest&#x27;);
+
+t.test(&#x27;adds&#x27;, () =&gt; {
+  t.expect(1 + 2).toBe(3);
+});
+
+const result = await t.run({ quiet: false });
+// result -&gt; { ok: true, data: { total, passed, failed, ms } }
+</code></pre>
+<pre class="code"><code>
+const t = require(&#x27;utest@latest&#x27;);
+
+t.test(&#x27;async work&#x27;, async () =&gt; {
+  const value = await someAsync();
+  t.assert(value, &#x27;value required&#x27;);
+});
+
+const result = await t.run({ stopOnFail: true, quiet: true });
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>

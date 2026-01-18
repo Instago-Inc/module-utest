@@ -1,12 +1,12 @@
 // Ultra-light unit test harness for hgi-v8
 // Usage in a test file:
-//   const t = require('utest@1.0.0');
+//   const t = require('utest@latest');
 //   t.test('adds', () => { t.expect(1+2).toBe(3); });
 //   await t.run();
 
 (function(){
   const ROOT = (typeof globalThis === 'object' && globalThis) || this;
-  const log = require('log@1.0.0').create('utest');
+  const log = require('log@latest').create('utest');
   const state = ROOT.__UTEST_STATE__ || (ROOT.__UTEST_STATE__ = { tests: [], running: false, results: [] });
 
   function test(name, fn){
